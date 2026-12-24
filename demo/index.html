@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marker: a font that renders Markdown</title>
+<style>
+  @font-face { font-family: Marker; src: url(../dist/Marker.woff2) format("woff2"); }
+  @font-palette-values --night { font-family: Marker; base-palette: 1; }
+  :root { color-scheme: light; --bg: #fff; --fg: #1f2328; --edge: #d1d9e0; --side: #f6f8fa; }
+  :root.dark { color-scheme: dark; --bg: #0d1117; --fg: #e6edf3; --edge: #30363d; --side: #151b23; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); }
+  header { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; padding: 10px 24px;
+           border-bottom: 1px solid var(--edge); background: var(--side); font: 14px system-ui, sans-serif; }
+  header b { margin-right: auto; }
+  label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  textarea { flex: 1; width: 100%; border: 0; outline: 0; resize: none; padding: 28px max(24px, calc(50vw - 380px));
+             background: none; color: inherit; font: 16px/1.6 Marker, sans-serif; white-space: pre; tab-size: 4;
+             text-rendering: geometricPrecision;
+             font-feature-settings: "calt" var(--calt, 1), "ss01" var(--ss01, 0), "ss02" var(--ss02, 0); }
+  .dark textarea { font-palette: --night; }
+  .syntax { --ss01: 1; }
+  .raw { --calt: 0; --ss01: 0; }
+  .wrap { --ss02: 1; }
+  .wrap textarea { white-space: pre-wrap; }
+</style>
+<header>
+  <b>This is a plain &lt;textarea&gt;. The font does the rendering.</b>
+  <label><input type="checkbox" data-c="syntax"> Show syntax</label>
+  <label><input type="checkbox" data-c="raw"> Raw text</label>
+  <label><input type="checkbox" data-c="wrap"> Wrap lines</label>
+  <label><input type="checkbox" data-c="dark"> Dark</label>
+</header>
+<textarea spellcheck="false" autofocus>
+# Marker *renders* Markdown
+
+Type in here. It's **bold**, *italic*, ***both***, ~~struck out~~ and `inline code`.
+Links [hide their address](https://example.com/a_very_long_address), and bare ones light up:
+https://example.com. Escapes work \*like this\*, and so does snake_case_text or 5 * 3 * 2.
+
+## Lists
+
+- A bullet with **bold text and `code` inside**
+  - Nested once
+    - Nested twice
+- [x] Build a font
+- [ ] Take a nap
+1. Numbers stay as they are
+
+### Quotes and rules
+
+> The best parser is *no parser at all*.
+> > Said nobody, **ever**.
+
+---
+
+#### Tables
+
+| Feature      | Syntax            | Works |
+|--------------|-------------------|:-----:|
+| **Bold**     | `**text**`        | yes   |
+| *Italic*     | `*text*`          | yes   |
+| ~~Strike~~   | `~~text~~`        | yes   |
+| [Link](u)    | `[text](url)`     | yes   |
+
+```js
+const font = "Marker";
+```
+
+![A lovely picture](cat.png)
+</textarea>
+<script>
+  // Only toggles CSS classes. The text itself is never parsed or changed.
+  for (const box of document.querySelectorAll("[data-c]")) {
+    const root = document.documentElement;
+    if (box.dataset.c === "dark") box.checked = matchMedia("(prefers-color-scheme: dark)").matches;
+    const apply = () => root.classList.toggle(box.dataset.c, box.checked);
+    box.addEventListener("change", apply);
+    apply();
+  }
+</script>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Marker promo</title>
+<style>
+  @font-face { font-family: Marker; src: url(../dist/Marker.woff2); }
+  @font-face { font-family: Plain; src: url(../sources/Inter.ttf); font-weight: 100 900; }
+  /* Palette slots: 0 link and checkbox, 1 code, 2 muted, 3 lines, 4 tick */
+  @font-palette-values --on-lime  { font-family: Marker; override-colors: 0 #5b2bff, 2 #16110d; }
+  @font-palette-values --on-cream { font-family: Marker; override-colors: 0 #5b2bff, 1 #5b2bff2e, 2 #16110d, 3 #16110d; }
+  @font-palette-values --on-ink   { font-family: Marker; override-colors: 0 #d8ff3e, 1 #ffffff33, 3 #fff6e6; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: absolute; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; }
+  .scene, .item { position: absolute; }
+  .scene { inset: 0; }
+  .t { position: relative; white-space: pre; font-family: Marker; text-rendering: geometricPrecision; line-height: 1.6; }
+  .plain { font-family: Plain; font-weight: 600; letter-spacing: -.02em; }
+  .fx { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+  .caret { position: absolute; border-radius: 99px; background: currentColor; }
+  .label { font: 600 44px/1 Plain; padding: 18px 32px 20px; border-radius: 99px; transform-origin: 0 50%; }
+  .bubble { padding: .28em .62em; border-radius: .62em; }
+  .sheet { border-radius: 36px; box-sizing: border-box; padding: 54px 64px; overflow: hidden; }
+  .card { border-radius: 36px; box-sizing: border-box; padding: 112px 52px 0; transform-origin: 50% 100%; }
+  .card .title { position: absolute; left: 52px; top: 34px; font: 600 34px/1 Plain; opacity: .55; }
+  .pill { border-radius: 99px; box-sizing: border-box; }
+  #wipe { position: absolute; inset: 0; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 26px; width: 100%; margin: 0; opacity: .35; }
+  body.render #bar { display: none; }
+</style>
+<div id="stage"></div>
+<input id="bar" type="range" min="0" step="0.001" title="Space: play or pause">
+<script src="script.js"></script>
+<script src="engine.js"></script>
+</html>
